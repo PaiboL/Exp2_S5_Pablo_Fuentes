@@ -1,0 +1,10 @@
+Pablo Fuentes | DSY2205 | Experiencia 3, semana 8
+Presentando el desarrollo Full Stack Final · Caso B, Foro Nexo
+
+Adjunto el código fuente, el arquetipo Maven, los scripts de Oracle y las evidencias de pruebas. La versión de esta semana se encuentra en la rama entrega-dsy2205-s8. Las 99 pruebas de Angular se aprobaron y SonarQube registró un 99,8 % de cobertura global.
+
+Git
+https://github.com/PaiboL/Exp2_S5_Pablo_Fuentes/tree/entrega-dsy2205-s8
+
+Kaltura
+[Reemplazar esta línea por el enlace del video antes de enviar]
