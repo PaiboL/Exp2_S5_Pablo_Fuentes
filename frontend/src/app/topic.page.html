@@ -2,7 +2,7 @@
 >@if(error()){
 <div class="alert alert-danger" role="alert">{{error()}}</div>
 }@if(notice()){
-<div class="alert alert-success" role="status">{{notice()}}</div>
+<output class="alert alert-success" aria-live="polite">{{notice()}}</output>
 } @if(topic();as t){
 <article class="panel topic-detail">
   <span class="pill">{{t.categoria}}</span>

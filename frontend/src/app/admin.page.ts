@@ -1,7 +1,7 @@
 import { Component, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { DatePipe } from "@angular/common";
-import { forkJoin, Observable, finalize } from "rxjs";
+import { forkJoin, Observable, finalize, switchMap, tap } from "rxjs";
 import { ForoApiService } from "./foro-api.service";
 import { AuthFacade, message } from "./core";
 import { User, Category, Topic, Comment, Decision } from "./models";
@@ -30,39 +30,46 @@ export class AdminPage {
   constructor() {
     this.load();
   }
-  load() {
-    this.busy.set(true);
-    forkJoin({
+  private fetchPanel() {
+    return forkJoin({
       u: this.api.users(),
       c: this.api.categories(),
       t: this.api.adminTopics(),
       m: this.api.adminComments(),
       d: this.api.decisions(),
-    })
-      .pipe(finalize(() => this.busy.set(false)))
-      .subscribe({
-        next: (r) => {
-          this.users.set(r.u.content);
-          this.categories.set(r.c);
-          this.topics.set(r.t);
-          this.comments.set(r.m);
-          this.decisions.set(r.d);
-        },
-        error: (e) => this.error.set(message(e)),
-      });
+    }).pipe(
+      tap((r) => {
+        this.users.set(r.u.content);
+        this.categories.set(r.c);
+        this.topics.set(r.t);
+        this.comments.set(r.m);
+        this.decisions.set(r.d);
+      }),
+    );
   }
-  run(o: Observable<unknown>, msg: string) {
+  private refresh(request: Observable<unknown>) {
     this.busy.set(true);
     this.error.set("");
-    this.notice.set("");
-    o.pipe(finalize(() => this.busy.set(false))).subscribe({
-      next: () => {
-        this.notice.set(msg);
-        this.target = null;
-        this.load();
-      },
+    request.pipe(finalize(() => this.busy.set(false))).subscribe({
       error: (e) => this.error.set(message(e)),
     });
+  }
+  load() {
+    this.refresh(this.fetchPanel());
+  }
+  run(o: Observable<unknown>, msg: string, onSuccess?: () => void) {
+    if (this.busy()) return;
+    this.notice.set("");
+    this.refresh(
+      o.pipe(
+        tap(() => {
+          this.notice.set(msg);
+          this.target = null;
+          onSuccess?.();
+        }),
+        switchMap(() => this.fetchPanel()),
+      ),
+    );
   }
   choose(tipo: string, id: number) {
     this.target = { tipo, id };
@@ -119,8 +126,8 @@ export class AdminPage {
         descripcion: this.descripcion.trim(),
       }),
       "Categoría guardada.",
+      () => this.clear(),
     );
-    this.clear();
   }
   deleteCategory(c: Category) {
     if (confirm("¿Eliminar la categoría " + c.nombre + "?"))

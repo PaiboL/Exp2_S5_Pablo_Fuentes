@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testExecutions version="1">
+<file path="src/app/tema.spec.ts">
+<testCase name="vuelve al foro después de confirmar la eliminación del tema" duration="36">
+</testCase>
+<testCase name="informa permisos insuficientes sin ocultar las respuestas ni navegar" duration="3">
+</testCase>
+<testCase name="ofrece acciones de edición solo para contenido del autor" duration="11">
+</testCase>
+<testCase name="permite al rol ADMIN gestionar contenido de otro autor" duration="3">
+</testCase>
+<testCase name="permite al rol MODERATOR gestionar contenido de otro autor" duration="3">
+</testCase>
+<testCase name="navega por las páginas de respuestas" duration="2">
+</testCase>
+<testCase name="no ofrece permisos de edición tras cerrar sesión" duration="1">
+</testCase>
+<testCase name="no publica un comentario inválido de longitud 0" duration="1">
+</testCase>
+<testCase name="presenta un tema no disponible y cancela la consulta de respuestas" duration="2">
+</testCase>
+<testCase name="publica 2000 caracteres y vuelve a la primera página" duration="2">
+</testCase>
+<testCase name="no publica un comentario inválido de longitud 2001" duration="1">
+</testCase>
+<testCase name="enfoca el campo y permite cancelar sin guardar" duration="3">
+</testCase>
+<testCase name="no publica un comentario inválido de longitud 4" duration="1">
+</testCase>
+<testCase name="actualiza el comentario seleccionado y recarga la conversación" duration="2">
+</testCase>
+<testCase name="conserva el mensaje escrito al fallar el servidor" duration="1">
+</testCase>
+<testCase name="cancelar ambas eliminaciones evita peticiones y navegación" duration="2">
+</testCase>
+<testCase name="al borrar la respuesta editada se cierra la edición" duration="1">
+</testCase>
+<testCase name="borrar otra respuesta mantiene el borrador activo" duration="2">
+</testCase>
+</file>
+<file path="src/app/admin.spec.ts">
+<testCase name="reúne los datos de los tres servicios y presenta el contenido" duration="21">
+</testCase>
+<testCase name="cambia una decisión cuyo bloqueo es false" duration="7">
+</testCase>
+<testCase name="cambia una decisión cuyo bloqueo es true" duration="1">
+</testCase>
+<testCase name="rechaza bloqueos sin destino y motivos vacíos o demasiado largos" duration="2">
+</testCase>
+<testCase name="bloquea COMENTARIO y espera la recarga antes de permitir otra acción" duration="2">
+</testCase>
+<testCase name="informa cuándo se aplica el cambio de rol" duration="1">
+</testCase>
+<testCase name="elimina una cuenta confirmada y vuelve a consultar el panel" duration="1">
+</testCase>
+<testCase name="elimina la decisión confirmada" duration="1">
+</testCase>
+<testCase name="conserva el borrador después de un conflicto y admite corregirlo" duration="2">
+</testCase>
+<testCase name="no ejecuta eliminaciones canceladas" duration="1">
+</testCase>
+<testCase name="rechaza datos en blanco en la categoría" duration="1">
+</testCase>
+<testCase name="muestra el mínimo de cinco indicado por el servidor al rechazar una baja" duration="1">
+</testCase>
+<testCase name="bloquea TEMA y espera la recarga antes de permitir otra acción" duration="1">
+</testCase>
+<testCase name="crea una categoría sin espacios laterales y limpia el formulario tras confirmar" duration="1">
+</testCase>
+<testCase name="avisa si el panel no puede completar una consulta" duration="1">
+</testCase>
+</file>
+<file path="src/app/foro.spec.ts">
+<testCase name="conserva el filtro al paginar y reinicia la página tras otra búsqueda" duration="15">
+</testCase>
+<testCase name="expone errores durante la carga de categorías y tema" duration="8">
+</testCase>
+<testCase name="distingue búsqueda vacía de error de conexión" duration="3">
+</testCase>
+<testCase name="permite reintentar desde el botón luego de un 500" duration="2">
+</testCase>
+<testCase name="precarga un tema y modifica únicamente sus campos editables" duration="2">
+</testCase>
+<testCase name="rechaza un tema con categoriaId inválido" duration="1">
+</testCase>
+<testCase name="consulta la primera página sin filtros al omitir parámetros" duration="1">
+</testCase>
+<testCase name="rechaza títulos y mensajes que superan el máximo" duration="3">
+</testCase>
+<testCase name="rechaza un tema con titulo inválido" duration="2">
+</testCase>
+<testCase name="rechaza un tema con contenido inválido" duration="1">
+</testCase>
+<testCase name="cancela búsquedas anteriores sin reemplazar el último resultado" duration="2">
+</testCase>
+<testCase name="retiene el borrador ante falta de permisos" duration="1">
+</testCase>
+<testCase name="publica y abre el identificador asignado por el servidor" duration="1">
+</testCase>
+<testCase name="impide escribir sobre un tema sin cargar y bloquea reenvíos" duration="5">
+</testCase>
+<testCase name="renderiza el título y el enlace al detalle al finalizar la carga" duration="2">
+</testCase>
+</file>
+<file path="src/app/core.spec.ts">
+<testCase name="exige mayúscula minúscula número símbolo y longitud" duration="1">
+</testCase>
+<testCase name="descarta una sesión vencida" duration="0">
+</testCase>
+<testCase name="envía búsqueda y categoría codificadas" duration="1">
+</testCase>
+<testCase name="login conserva usuario y adjunta Bearer a solicitudes protegidas" duration="1">
+</testCase>
+<testCase name="informa fallo de conexión y finaliza la carga" duration="0">
+</testCase>
+</file>
+<file path="src/app/rutas.spec.ts">
+<testCase name="carga el editor en modo edición" duration="10">
+</testCase>
+<testCase name="protege /temas/nuevo al navegar sin sesión" duration="17">
+</testCase>
+<testCase name="abre la pantalla pública /login" duration="5">
+</testCase>
+<testCase name="protege /temas/7 al navegar sin sesión" duration="4">
+</testCase>
+<testCase name="presenta el menú permitido para ADMIN" duration="6">
+</testCase>
+<testCase name="abre el perfil del miembro" duration="10">
+</testCase>
+<testCase name="protege /ruta-no-definida al navegar sin sesión" duration="5">
+</testCase>
+<testCase name="protege /temas/7/editar al navegar sin sesión" duration="3">
+</testCase>
+<testCase name="presenta el menú permitido para VISITA" duration="2">
+</testCase>
+<testCase name="abre la pantalla pública /recuperar" duration="2">
+</testCase>
+<testCase name="abre la pantalla pública /registro" duration="4">
+</testCase>
+<testCase name="protege /admin al navegar sin sesión" duration="3">
+</testCase>
+<testCase name="presenta el menú permitido para MEMBER" duration="1">
+</testCase>
+<testCase name="protege /perfil al navegar sin sesión" duration="4">
+</testCase>
+<testCase name="carga el editor en modo creación" duration="3">
+</testCase>
+<testCase name="permite a un administrador cargar el panel" duration="4">
+</testCase>
+<testCase name="abre el detalle de la conversación y carga comentarios" duration="4">
+</testCase>
+<testCase name="redirige al miembro fuera de administración" duration="3">
+</testCase>
+</file>
+<file path="src/app/cuenta.spec.ts">
+<testCase name="impide el registro con confirm inválido (4 caracteres)" duration="6">
+</testCase>
+<testCase name="impide el registro con password inválido (5 caracteres)" duration="16">
+</testCase>
+<testCase name="impide el registro con email inválido (6 caracteres)" duration="2">
+</testCase>
+<testCase name="impide el registro con nombre inválido (101 caracteres)" duration="2">
+</testCase>
+<testCase name="actualiza la sesión y el perfil después del PUT confirmado" duration="2">
+</testCase>
+<testCase name="permite reintentar la recuperación con un código distinto" duration="1">
+</testCase>
+<testCase name="solicita el código y exige confirmación antes de restablecer la clave" duration="3">
+</testCase>
+<testCase name="registra solo los campos del contrato y limpia los datos privados" duration="3">
+</testCase>
+<testCase name="evita el doble envío, inicia sesión y redirige al foro" duration="2">
+</testCase>
+<testCase name="presenta el error del servidor sin perder el correo ni avanzar" duration="2">
+</testCase>
+<testCase name="un correo duplicado conserva el perfil anterior y el valor editado" duration="1">
+</testCase>
+<testCase name="rechaza perfil vacío antes del envío" duration="1">
+</testCase>
+<testCase name="muestra los errores del acceso sin enviar una petición inválida" duration="1">
+</testCase>
+<testCase name="impide el registro con nombre inválido (3 caracteres)" duration="2">
+</testCase>
+</file>
+<file path="src/app/sesion.spec.ts">
+<testCase name="valida contraseña con 72 bytes" duration="1">
+</testCase>
+<testCase name="valida contraseña con límite superior" duration="1">
+</testCase>
+<testCase name="valida contraseña con más de 72 bytes" duration="0">
+</testCase>
+<testCase name="valida contraseña con 65 caracteres" duration="1">
+</testCase>
+<testCase name="distingue conflictos de red, mensajes API y errores sin detalle" duration="1">
+</testCase>
+<testCase name="un error de login no reenvía credenciales ni activa un bucle de redirección" duration="0">
+</testCase>
+<testCase name="valida contraseña con 9 caracteres" duration="1">
+</testCase>
+<testCase name="valida contraseña con límite inferior" duration="1">
+</testCase>
+<testCase name="valida contraseña con campo nulo" duration="0">
+</testCase>
+<testCase name="al vencer una sesión activa borra el usuario y el token" duration="1">
+</testCase>
+<testCase name="restaura una sesión vigente y permite cerrarla" duration="1">
+</testCase>
+<testCase name="trata un 403 de un recurso protegido según el estado de sesión" duration="1">
+</testCase>
+<testCase name="descarta almacenamiento dañado sin impedir el acceso" duration="0">
+</testCase>
+<testCase name="trata un 401 de un recurso protegido según el estado de sesión" duration="1">
+</testCase>
+</file>
+</testExecutions>

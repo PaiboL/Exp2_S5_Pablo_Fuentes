@@ -12,17 +12,24 @@ import { AuthFacade, message, strongPassword } from "./core";
 })
 export class AuthPage {
   auth = inject(AuthFacade);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private http = inject(HttpClient);
-  private fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly http = inject(HttpClient);
+  private readonly fb = inject(FormBuilder);
   mode = this.route.snapshot.data["mode"] as string;
   busy = signal(false);
   error = signal("");
   notice = signal("");
   sent = signal(false);
   form = this.fb.nonNullable.group({
-    nombre: ["", [Validators.required, Validators.maxLength(100)]],
+    nombre: [
+      "",
+      [
+        Validators.required,
+        Validators.pattern(/\S/),
+        Validators.maxLength(100),
+      ],
+    ],
     email: [
       "",
       [Validators.required, Validators.email, Validators.maxLength(150)],
@@ -43,17 +50,34 @@ export class AuthPage {
     const c = this.form.controls[name];
     return c.touched && c.invalid;
   }
+  private activeFields() {
+    if (this.mode === "register")
+      return ["nombre", "email", "password", "confirm"];
+    if (this.mode === "login") return ["email", "password"];
+    return this.sent() ? ["token", "password", "confirm"] : ["email"];
+  }
+  private request(v: ReturnType<typeof this.form.getRawValue>) {
+    if (this.mode === "login")
+      return this.auth.login({ email: v.email, password: v.password });
+    if (this.mode === "register")
+      return this.auth.register({
+        nombre: v.nombre.trim(),
+        email: v.email,
+        password: v.password,
+      });
+    if (this.sent())
+      return this.http.post("/api/auth/restablecer", {
+        token: v.token,
+        password: v.password,
+      });
+    return this.http.post("/api/auth/recuperar", { email: v.email });
+  }
   submit() {
+    if (this.busy()) return;
+    this.notice.set("");
     this.error.set("");
     const f = this.form.controls;
-    const fields =
-      this.mode === "register"
-        ? ["nombre", "email", "password", "confirm"]
-        : this.mode === "login"
-          ? ["email", "password"]
-          : this.sent()
-            ? ["token", "password", "confirm"]
-            : ["email"];
+    const fields = this.activeFields();
     let ok = true;
     for (const name of fields) {
       const c = f[name as keyof typeof f];
@@ -67,21 +91,7 @@ export class AuthPage {
     }
     if (!ok) return;
     this.busy.set(true);
-    const obs =
-      this.mode === "login"
-        ? this.auth.login({ email: v.email, password: v.password })
-        : this.mode === "register"
-          ? this.auth.register({
-              nombre: v.nombre,
-              email: v.email,
-              password: v.password,
-            })
-          : this.sent()
-            ? this.http.post("/api/auth/restablecer", {
-                token: v.token,
-                password: v.password,
-              })
-            : this.http.post("/api/auth/recuperar", { email: v.email });
+    const obs = this.request(v);
     obs.pipe(finalize(() => this.busy.set(false))).subscribe({
       next: () => {
         if (this.mode === "login") void this.router.navigateByUrl("/foro");

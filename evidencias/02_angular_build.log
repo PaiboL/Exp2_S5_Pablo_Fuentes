@@ -1,0 +1,29 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> foro-nexo@1.1.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+chunk-CNFIAJMT.js     | -             | 259.06 kB |                71.33 kB
+styles-ECVOJ37R.css   | styles        | 239.57 kB |                24.35 kB
+polyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB
+main-YWC7O6EU.js      | main          |   2.90 kB |                 1.12 kB
+
+                      | Initial total | 536.12 kB |               108.14 kB
+
+Lazy chunk files      | Names         |  Raw size | Estimated transfer size
+chunk-2ZVADD5N.js     | -             |  46.31 kB |                 9.35 kB
+chunk-PI662TWX.js     | admin-page    |  10.29 kB |                 3.01 kB
+chunk-LYMWVCU6.js     | auth-page     |   6.98 kB |                 2.48 kB
+chunk-JVQGCNCX.js     | topic-page    |   6.16 kB |                 2.16 kB
+chunk-ZTYD7S7O.js     | forum-page    |   5.58 kB |                 2.22 kB
+chunk-N3WGELFH.js     | editor-page   |   3.76 kB |                 1.63 kB
+chunk-5ZXM5M2C.js     | profile-page  |   2.52 kB |                 1.12 kB
+chunk-6OBLPNXX.js     | -             |   1.68 kB |               545 bytes
+
+Application bundle generation complete. [1.978 seconds] - 2026-12-12T20:29:44.670Z
+
+Output location: /workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend/dist/foro
+

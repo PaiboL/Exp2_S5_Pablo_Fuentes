@@ -14,8 +14,8 @@ import { finalize, forkJoin } from "rxjs";
 export class TopicPage {
   api = inject(ForoApiService);
   auth = inject(AuthFacade);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   id = Number(this.route.snapshot.paramMap.get("id"));
   topic = signal<Topic | null>(null);
   comments = signal<Comment[]>([]);
@@ -39,7 +39,7 @@ export class TopicPage {
   own(id: number) {
     return (
       this.auth.user()?.id === id ||
-      ["ADMIN", "MODERATOR"].includes(this.auth.user()?.rol || "")
+      ["ADMIN", "MODERATOR"].includes(this.auth.user()?.rol ?? "")
     );
   }
   load() {
@@ -57,6 +57,7 @@ export class TopicPage {
     });
   }
   save() {
+    this.notice.set("");
     this.comment.markAsTouched();
     if (this.comment.invalid) return;
     this.busy.set(true);
@@ -87,6 +88,7 @@ export class TopicPage {
     if (!confirm("¿Eliminar este comentario?")) return;
     this.api.deleteComment(id).subscribe({
       next: () => {
+        if (this.editing === id) this.cancel();
         this.notice.set("Comentario eliminado.");
         this.load();
       },
@@ -95,12 +97,10 @@ export class TopicPage {
   }
   deleteTopic() {
     if (!confirm("¿Eliminar el tema y todos sus comentarios?")) return;
-    this.api
-      .deleteTopic(this.id)
-      .subscribe({
-        next: () => void this.router.navigateByUrl("/foro"),
-        error: (e) => this.error.set(message(e)),
-      });
+    this.api.deleteTopic(this.id).subscribe({
+      next: () => void this.router.navigateByUrl("/foro"),
+      error: (e) => this.error.set(message(e)),
+    });
   }
   change(delta: number) {
     this.page += delta;

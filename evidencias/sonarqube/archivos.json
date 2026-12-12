@@ -1,0 +1,407 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 19
+  },
+  "baseComponent": {
+    "key": "foro-nexo-pablo-fuentes-s8",
+    "name": "Foro Nexo - Pablo Fuentes - S8",
+    "qualifier": "TRK",
+    "measures": []
+  },
+  "components": [
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/admin.page.html",
+      "name": "admin.page.html",
+      "qualifier": "FIL",
+      "path": "src/app/admin.page.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/admin.page.ts",
+      "name": "admin.page.ts",
+      "qualifier": "FIL",
+      "path": "src/app/admin.page.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "61"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/app.component.ts",
+      "name": "app.component.ts",
+      "qualifier": "FIL",
+      "path": "src/app/app.component.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "2"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/app.routes.ts",
+      "name": "app.routes.ts",
+      "qualifier": "FIL",
+      "path": "src/app/app.routes.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "10"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/auth.page.html",
+      "name": "auth.page.html",
+      "qualifier": "FIL",
+      "path": "src/app/auth.page.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/auth.page.ts",
+      "name": "auth.page.ts",
+      "qualifier": "FIL",
+      "path": "src/app/auth.page.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "56"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/core.ts",
+      "name": "core.ts",
+      "qualifier": "FIL",
+      "path": "src/app/core.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "52"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/editor.page.ts",
+      "name": "editor.page.ts",
+      "qualifier": "FIL",
+      "path": "src/app/editor.page.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "28"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/foro-api.service.ts",
+      "name": "foro-api.service.ts",
+      "qualifier": "FIL",
+      "path": "src/app/foro-api.service.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "25"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/foro.facade.ts",
+      "name": "foro.facade.ts",
+      "qualifier": "FIL",
+      "path": "src/app/foro.facade.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "19"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/forum.page.html",
+      "name": "forum.page.html",
+      "qualifier": "FIL",
+      "path": "src/app/forum.page.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/forum.page.ts",
+      "name": "forum.page.ts",
+      "qualifier": "FIL",
+      "path": "src/app/forum.page.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "13"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/index.html",
+      "name": "index.html",
+      "qualifier": "FIL",
+      "path": "src/index.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/main.ts",
+      "name": "main.ts",
+      "qualifier": "FIL",
+      "path": "src/main.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "0.0",
+          "bestValue": false
+        },
+        {
+          "metric": "line_coverage",
+          "value": "0.0",
+          "bestValue": false
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "1"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "1",
+          "bestValue": false
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/models.ts",
+      "name": "models.ts",
+      "qualifier": "FIL",
+      "path": "src/app/models.ts",
+      "language": "ts",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/profile.page.ts",
+      "name": "profile.page.ts",
+      "qualifier": "FIL",
+      "path": "src/app/profile.page.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "18"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/styles.css",
+      "name": "styles.css",
+      "qualifier": "FIL",
+      "path": "src/styles.css",
+      "language": "css",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/topic.page.html",
+      "name": "topic.page.html",
+      "qualifier": "FIL",
+      "path": "src/app/topic.page.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-s8:src/app/topic.page.ts",
+      "name": "topic.page.ts",
+      "qualifier": "FIL",
+      "path": "src/app/topic.page.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "54"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    }
+  ]
+}

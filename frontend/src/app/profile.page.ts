@@ -20,7 +20,9 @@ import { finalize } from "rxjs";
       <div class="alert alert-danger mt-3" role="alert">{{ error() }}</div>
     }
     @if (notice()) {
-      <div class="alert alert-success mt-3" role="status">{{ notice() }}</div>
+      <output class="alert alert-success mt-3" aria-live="polite">{{
+        notice()
+      }}</output>
     }
     <form [formGroup]="form" (ngSubmit)="save()">
       <label for="perfil-nombre">Nombre</label
@@ -48,13 +50,13 @@ import { finalize } from "rxjs";
 })
 export class ProfilePage {
   auth = inject(AuthFacade);
-  private fb = inject(FormBuilder);
+  private readonly fb = inject(FormBuilder);
   error = signal("");
   notice = signal("");
   busy = signal(false);
   form = this.fb.nonNullable.group({
     nombre: [
-      this.auth.user()?.nombre || "",
+      this.auth.user()?.nombre ?? "",
       [
         Validators.required,
         Validators.maxLength(100),
@@ -62,11 +64,12 @@ export class ProfilePage {
       ],
     ],
     email: [
-      this.auth.user()?.email || "",
+      this.auth.user()?.email ?? "",
       [Validators.required, Validators.email, Validators.maxLength(150)],
     ],
   });
   save() {
+    this.notice.set("");
     this.form.markAllAsTouched();
     if (this.form.invalid) return;
     this.busy.set(true);

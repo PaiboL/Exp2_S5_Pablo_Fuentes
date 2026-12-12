@@ -5,7 +5,7 @@
     <p>Gestiona contenido, categorías y acceso al foro.</p>
   </div>
 </section>
-<div class="tabs" role="group" aria-label="Secciones de administración">
+<fieldset class="tabs" aria-label="Secciones de administración">
   <button
     class="btn"
     [class.active]="tab==='contenido'"
@@ -31,13 +31,13 @@
   >
     Categorías
   </button>
-</div>
+</fieldset>
 @if(error()){
 <div class="alert alert-danger" role="alert">{{error()}}</div>
 }@if(notice()){
-<div class="alert alert-success" role="status">{{notice()}}</div>
+<output class="alert alert-success" aria-live="polite">{{notice()}}</output>
 }@if(busy()){
-<p role="status">Procesando…</p>
+<output aria-live="polite">Procesando…</output>
 } @if(tab==='contenido'){@if(target){
 <form class="panel mb-4" (ngSubmit)="block()">
   <h2>Bloquear {{target.tipo.toLowerCase()}} #{{target.id}}</h2>

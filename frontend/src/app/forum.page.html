@@ -53,7 +53,7 @@
       <span>{{f.total()}} temas</span>
     </div>
     @if(f.loading()){
-    <p role="status">Cargando conversaciones…</p>
+    <output aria-live="polite">Cargando conversaciones…</output>
     }@if(f.error()){
     <div class="alert alert-danger" role="alert">
       {{f.error()}}

@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { Category, Topic, Comment, Page, Decision, User } from "./models";
 @Injectable({ providedIn: "root" })
 export class ForoApiService {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
   categories() {
     return this.http.get<Category[]>("/api/categorias");
   }

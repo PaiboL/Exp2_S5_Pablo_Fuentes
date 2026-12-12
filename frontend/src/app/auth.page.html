@@ -30,12 +30,12 @@
     @if(error()){
     <div class="alert alert-danger" role="alert">{{error()}}</div>
     }@if(notice()){
-    <div class="alert alert-success" role="status">{{notice()}}</div>
+    <output class="alert alert-success" aria-live="polite">{{notice()}}</output>
     }
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       @if(mode==='register'){<label for="nombre">Nombre</label
       ><input
-        id="nombre"
+        id="nombre" type="text"
         class="form-control"
         formControlName="nombre"
         autocomplete="name"
@@ -55,7 +55,7 @@
         >Ingresa un correo válido.</small
       >}} @if(sent()){<label for="token">Código recibido por correo</label
       ><input
-        id="token"
+        id="token" type="text"
         class="form-control"
         formControlName="token"
         autocomplete="one-time-code"

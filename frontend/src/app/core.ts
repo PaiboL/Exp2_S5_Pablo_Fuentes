@@ -23,22 +23,22 @@ export function strongPassword(c: AbstractControl): ValidationErrors | null {
     new TextEncoder().encode(p).length <= 72 &&
     /[A-Z]/.test(p) &&
     /[a-z]/.test(p) &&
-    /[0-9]/.test(p) &&
+    /\d/.test(p) &&
     /[^a-zA-Z0-9]/.test(p)
     ? null
     : { password: true };
 }
 @Injectable({ providedIn: "root" })
 export class AuthFacade {
-  private http = inject(HttpClient);
-  private router = inject(Router);
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
   user = signal<User | null>(null);
   token = signal("");
   until = 0;
   isAdmin = computed(() => this.user()?.rol === "ADMIN");
   constructor() {
     try {
-      const s = JSON.parse(sessionStorage.getItem("nexo-session") || "null");
+      const s = JSON.parse(sessionStorage.getItem("nexo-session") ?? "null");
       if (s && s.until > Date.now()) {
         this.user.set(s.user);
         this.token.set(s.token);

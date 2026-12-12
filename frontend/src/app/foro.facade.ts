@@ -6,7 +6,7 @@ import { message } from "./core";
 @Injectable({ providedIn: "root" })
 export class ForoFacade {
   private pending?: Subscription;
-  private api = inject(ForoApiService);
+  private readonly api = inject(ForoApiService);
   categories = signal<Category[]>([]);
   topics = signal<Topic[]>([]);
   loading = signal(false);

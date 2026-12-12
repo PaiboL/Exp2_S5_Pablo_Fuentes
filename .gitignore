@@ -12,3 +12,7 @@ historial.bundle
 qa/node_modules/
 evidencias/qa-images/
 historial-desarrollo.bundle
+frontend/coverage/
+frontend/reports/
+**/.scannerwork/
+evidencias/runtime_*.log

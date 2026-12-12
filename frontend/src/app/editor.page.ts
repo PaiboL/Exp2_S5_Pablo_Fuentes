@@ -18,58 +18,63 @@ import { finalize } from "rxjs";
       @if (error()) {
         <div role="alert" class="alert alert-danger">{{ error() }}</div>
       }
-      <form [formGroup]="form" (ngSubmit)="save()">
-        <label for="titulo">Título</label
-        ><input
-          id="titulo"
-          class="form-control"
-          formControlName="titulo"
-          maxlength="150"
-        /><label for="categoria">Categoría</label
-        ><select
-          id="categoria"
-          class="form-select"
-          formControlName="categoriaId"
-        >
-          <option [ngValue]="0">Selecciona una categoría</option>
-          @for (c of categories(); track c.id) {
-            <option [ngValue]="c.id">{{ c.nombre }}</option>
-          }</select
-        ><label for="contenido">Tu mensaje</label
-        ><textarea
-          id="contenido"
-          class="form-control"
-          rows="9"
-          formControlName="contenido"
-          maxlength="4000"
-        ></textarea>
-        <div class="field-help">
-          {{ form.controls.contenido.value.length }} / 4000 caracteres
-        </div>
-        @if (form.touched && form.invalid) {
-          <p class="invalid">
-            Completa título, mensaje y una categoría válida.
-          </p>
-        }
-        <div class="actions">
-          <button class="btn btn-primary" [disabled]="busy()">
-            {{
-              busy() ? "Guardando…" : id ? "Guardar cambios" : "Publicar tema"
-            }}</button
-          ><a class="btn btn-outline-dark" routerLink="/foro">Cancelar</a>
-        </div>
-      </form>
+      @if (loading() && !error()) {
+        <output aria-live="polite">Cargando tema…</output>
+      } @else if (!loading()) {
+        <form [formGroup]="form" (ngSubmit)="save()">
+          <label for="titulo">Título</label
+          ><input
+            id="titulo"
+            class="form-control"
+            formControlName="titulo"
+            maxlength="150"
+          /><label for="categoria">Categoría</label
+          ><select
+            id="categoria"
+            class="form-select"
+            formControlName="categoriaId"
+          >
+            <option [ngValue]="0">Selecciona una categoría</option>
+            @for (c of categories(); track c.id) {
+              <option [ngValue]="c.id">{{ c.nombre }}</option>
+            }</select
+          ><label for="contenido">Tu mensaje</label
+          ><textarea
+            id="contenido"
+            class="form-control"
+            rows="9"
+            formControlName="contenido"
+            maxlength="4000"
+          ></textarea>
+          <div class="field-help">
+            {{ form.controls.contenido.value.length }} / 4000 caracteres
+          </div>
+          @if (form.touched && form.invalid) {
+            <p class="invalid">
+              Completa título, mensaje y una categoría válida.
+            </p>
+          }
+          <div class="actions">
+            <button class="btn btn-primary" [disabled]="busy()">
+              {{
+                busy() ? "Guardando…" : id ? "Guardar cambios" : "Publicar tema"
+              }}</button
+            ><a class="btn btn-outline-dark" routerLink="/foro">Cancelar</a>
+          </div>
+        </form>
+      }
     </section>`,
 })
 export class EditorPage {
-  private api = inject(ForoApiService);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
-  private fb = inject(FormBuilder);
+  private readonly api = inject(ForoApiService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly fb = inject(FormBuilder);
   id = Number(this.route.snapshot.paramMap.get("id")) || null;
   categories = signal<Category[]>([]);
   error = signal("");
   busy = signal(false);
+  loading = signal(this.id !== null);
   form = this.fb.nonNullable.group({
     titulo: [
       "",
@@ -90,21 +95,21 @@ export class EditorPage {
     categoriaId: [0, [Validators.min(1)]],
   });
   constructor() {
-    this.api
-      .categories()
-      .subscribe({
-        next: (r) => this.categories.set(r),
+    this.api.categories().subscribe({
+      next: (r) => this.categories.set(r),
+      error: (e) => this.error.set(message(e)),
+    });
+    if (this.id)
+      this.api.topic(this.id).subscribe({
+        next: (t) => {
+          this.form.patchValue(t);
+          this.loading.set(false);
+        },
         error: (e) => this.error.set(message(e)),
       });
-    if (this.id)
-      this.api
-        .topic(this.id)
-        .subscribe({
-          next: (t) => this.form.patchValue(t),
-          error: (e) => this.error.set(message(e)),
-        });
   }
   save() {
+    if (this.loading() || this.busy()) return;
     this.form.markAllAsTouched();
     if (this.form.invalid) return;
     this.busy.set(true);

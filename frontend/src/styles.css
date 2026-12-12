@@ -630,3 +630,5 @@ label {
 .muted {
   color: var(--muted);
 }
+
+output.alert { display: block; }
