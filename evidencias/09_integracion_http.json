@@ -7,6 +7,7 @@
     "Moderación: autenticación obligatoria y rol ADMIN",
     "Comentario bloqueado oculto en GET individual y listado; DELETE restaura",
     "CRUD moderación y propagación real al foro: tema oculto, respuestas rechazadas y restauración",
-    "SMTP real: respuesta genérica, código de un uso, contraseña antigua rechazada y nueva aceptada"
+    "SMTP real: respuesta genérica, código de un uso, contraseña antigua rechazada y nueva aceptada",
+    "Catálogo, permisos, precios, reversión por fallo, control de versiones, pedido idempotente, inventario, entrega e historial privado"
   ]
 }

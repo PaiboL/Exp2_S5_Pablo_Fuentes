@@ -16,7 +16,9 @@ import { AuthFacade } from "./core";
         <div class="nav-links">
           @if (auth.user()) {
             <a routerLink="/foro" routerLinkActive="current">Conversaciones</a>
+            <a routerLink="/tienda" routerLinkActive="current">Tienda</a>
             @if (auth.isAdmin()) {
+              <a routerLink="/gestion" routerLinkActive="current">Inventario</a>
               <a routerLink="/admin" routerLinkActive="current"
                 >Administración</a
               >

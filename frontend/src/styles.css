@@ -110,6 +110,7 @@ label {
   margin-right: 5px;
 }
 .nav-links {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -631,4 +632,16 @@ label {
   color: var(--muted);
 }
 
-output.alert { display: block; }
+output.alert {
+  display: block;
+}
+@media (max-width: 991px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  .nav-links {
+    gap: 10px 15px;
+    justify-content: flex-start;
+  }
+}

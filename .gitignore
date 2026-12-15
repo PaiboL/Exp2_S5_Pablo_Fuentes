@@ -16,3 +16,6 @@ frontend/coverage/
 frontend/reports/
 **/.scannerwork/
 evidencias/runtime_*.log
+
+para_ava/
+evidencias/oracle/

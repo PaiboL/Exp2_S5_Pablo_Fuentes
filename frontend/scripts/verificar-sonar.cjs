@@ -31,7 +31,7 @@ async function api(route) {
   await new Promise(resolve => setTimeout(resolve, 2000));
  }
  if (task.status !== 'SUCCESS') throw new Error('El análisis no terminó dentro de 240 segundos.');
- const project = 'foro-nexo-pablo-fuentes-s8';
+ const project = 'foro-nexo-pablo-fuentes-eft-s9';
  const keys = 'coverage,line_coverage,branch_coverage,lines_to_cover,uncovered_lines,conditions_to_cover,uncovered_conditions,tests,test_failures,test_errors,skipped_tests';
  const metrics = await api('/api/measures/component?component=' + project + '&metricKeys=' + keys);
  const gate = await api('/api/qualitygates/project_status?analysisId=' + task.analysisId);

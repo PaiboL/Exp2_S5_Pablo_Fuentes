@@ -46,6 +46,17 @@ export const routes: Routes = [
     loadComponent: () => import("./admin.page").then((m) => m.AdminPage),
     canActivate: [admin],
   },
+  {
+    path: "tienda",
+    canActivate: [logged],
+    loadComponent: () => import("./tienda.page").then((m) => m.TiendaPage),
+  },
+  {
+    path: "gestion",
+    canActivate: [admin],
+    data: { gestion: true },
+    loadComponent: () => import("./tienda.page").then((m) => m.TiendaPage),
+  },
   { path: "", pathMatch: "full", redirectTo: "foro" },
   { path: "**", redirectTo: "foro" },
 ];

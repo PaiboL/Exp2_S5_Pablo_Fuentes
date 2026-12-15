@@ -17,7 +17,7 @@ class Server(SimpleHTTPRequestHandler):
   if self.path.startswith('/__qa/mail-token'):
    b=json.dumps({'token':mail.token}).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b);return
   if self.path.startswith('/api/'):
-   port=8081 if re.match(r'/api/(auth|usuarios|roles)(/|\?|$)',self.path) else 8083 if self.path.startswith('/api/moderaciones') else 8082
+   port=8081 if re.match(r'/api/(auth|usuarios|roles)(/|\?|$)',self.path) else 8083 if self.path.startswith(('/api/moderaciones','/api/gestion')) else 8082
    body=self.rfile.read(int(self.headers.get('Content-Length',0)));headers={k:v for k,v in self.headers.items() if k.lower() not in ['host','connection','content-length','accept-encoding']}
    r=s.request(self.command,f'http://127.0.0.1:{port}'+self.path,data=body,headers=headers,timeout=20)
    self.send_response(r.status_code);self.send_header('Content-Type',r.headers.get('Content-Type','application/json'));self.end_headers();self.wfile.write(r.content);return
@@ -66,6 +66,11 @@ try:
  a=req(8081,'POST','/api/auth/recuperar',{'email':'recovery@foro.local'});b=req(8081,'POST','/api/auth/recuperar',{'email':'ausente@foro.local'});assert a==b
  token=mail.token;assert len(token)==43;req(8081,'POST','/api/auth/restablecer',{'token':token,'password':'ResetNueva2026!'})
  req(8081,'POST','/api/auth/restablecer',{'token':token,'password':'ResetNueva2026!'},status=400);req(8081,'POST','/api/auth/login',{'email':'recovery@foro.local','password':'ResetAnterior2026!'},status=401);req(8081,'POST','/api/auth/login',{'email':'recovery@foro.local','password':'ResetNueva2026!'});check('SMTP real: respuesta genérica, código de un uso, contraseña antigua rechazada y nueva aceptada')
+ from flujo_tienda import probar_tienda
+ def peticion(metodo,ruta,token,datos=None,esperado=200):
+  return req(8083 if ruta.startswith('gestion/') else 8082,metodo,'/api/'+ruta,datos,token,esperado)
+ probar_tienda(peticion,admin,member)
+ check('Catálogo, permisos, precios, reversión por fallo, control de versiones, pedido idempotente, inventario, entrega e historial privado')
  (R/'evidencias/09_integracion_http.json').write_text(json.dumps({'entorno':'Tres procesos Java, H2, SMTP local; no Oracle ni Docker','checks':checks},ensure_ascii=False,indent=2))
  server=ThreadingHTTPServer(('127.0.0.1',4200),Server);threading.Thread(target=server.serve_forever,daemon=True).start()
  subprocess.run(['node',str(R/'qa/browser.cjs')],check=True)

@@ -1,4 +1,4 @@
-name: foro-nexo
+name: nexo-eft-s9
 services:
   oracle:
     image: gvenzl/oracle-free:23-slim

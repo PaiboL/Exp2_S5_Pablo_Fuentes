@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const files = {
+  "Tienda del campus": "src/app/tienda.spec.ts",
   "Contrato HTTP y estado de presentación": "src/app/core.spec.ts",
   "Sesión y seguridad": "src/app/sesion.spec.ts",
   "Acceso y perfil": "src/app/cuenta.spec.ts",

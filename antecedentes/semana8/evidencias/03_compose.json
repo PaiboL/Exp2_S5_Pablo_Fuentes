@@ -1,0 +1,15 @@
+{
+  "validacion": "docker compose config --quiet",
+  "version": "2.39.4",
+  "servicios": [
+    "oracle",
+    "usuarios",
+    "foro",
+    "moderacion",
+    "frontend",
+    "mailpit"
+  ],
+  "dockerfiles_comprobados": 4,
+  "perfil": "oracle",
+  "alcance": "Configuración y rutas de construcción. Sin ejecución de imágenes ni conexión Oracle."
+}

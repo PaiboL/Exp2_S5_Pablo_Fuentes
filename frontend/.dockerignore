@@ -1,3 +1,8 @@
 node_modules
 dist
 .angular
+
+coverage
+reports
+.scannerwork
+.env*

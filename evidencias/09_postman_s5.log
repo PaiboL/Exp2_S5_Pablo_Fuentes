@@ -1,31 +1,31 @@
-(node:339) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(node:694) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
 (Use `node --trace-deprecation ...` to show where the warning was created)
 newman
 
 Foro Nexo S5 - Moderación y recuperación
 
 → Login admin
-  POST http://127.0.0.1:8081/api/auth/login [200 OK, 742B, 229ms]
+  POST http://127.0.0.1:8081/api/auth/login [200 OK, 742B, 219ms]
   ✓  HTTP 200
 
 → Login miembro
-  POST http://127.0.0.1:8081/api/auth/login [200 OK, 743B, 223ms]
+  POST http://127.0.0.1:8081/api/auth/login [200 OK, 743B, 214ms]
   ✓  HTTP 200
 
 → Miembro no administra moderación
-  GET http://127.0.0.1:8083/api/moderaciones [403 Forbidden, 528B, 127ms]
+  GET http://127.0.0.1:8083/api/moderaciones [403 Forbidden, 528B, 122ms]
   ✓  HTTP 403
 
 → Crear tema de moderación
-  POST http://127.0.0.1:8082/api/temas [201 Created, 655B, 26ms]
+  POST http://127.0.0.1:8082/api/temas [201 Created, 655B, 21ms]
   ✓  HTTP 201
 
 → Crear comentario
-  POST http://127.0.0.1:8082/api/temas/101/comentarios [201 Created, 591B, 17ms]
+  POST http://127.0.0.1:8082/api/temas/101/comentarios [201 Created, 591B, 9ms]
   ✓  HTTP 201
 
 → Bloquear comentario
-  POST http://127.0.0.1:8083/api/moderaciones [201 Created, 605B, 301ms]
+  POST http://127.0.0.1:8083/api/moderaciones [201 Created, 605B, 221ms]
   ✓  HTTP 201
 
 → Comentario oculto
@@ -33,23 +33,23 @@ Foro Nexo S5 - Moderación y recuperación
   ✓  HTTP 404
 
 → Eliminar decisión restaura
-  DELETE http://127.0.0.1:8083/api/moderaciones/1 [204 No Content, 371B, 48ms]
+  DELETE http://127.0.0.1:8083/api/moderaciones/1 [204 No Content, 371B, 31ms]
   ✓  HTTP 204
 
 → Comentario visible
-  GET http://127.0.0.1:8082/api/comentarios/102 [200 OK, 551B, 16ms]
+  GET http://127.0.0.1:8082/api/comentarios/102 [200 OK, 551B, 8ms]
   ✓  HTTP 200
 
 → Bloquear tema
-  POST http://127.0.0.1:8083/api/moderaciones [201 Created, 595B, 23ms]
+  POST http://127.0.0.1:8083/api/moderaciones [201 Created, 595B, 20ms]
   ✓  HTTP 201
 
 → Consultar decisiones
-  GET http://127.0.0.1:8083/api/moderaciones [200 OK, 558B, 19ms]
+  GET http://127.0.0.1:8083/api/moderaciones [200 OK, 558B, 12ms]
   ✓  HTTP 200
 
 → Consultar decisión por ID
-  GET http://127.0.0.1:8083/api/moderaciones/2 [200 OK, 556B, 13ms]
+  GET http://127.0.0.1:8083/api/moderaciones/2 [200 OK, 556B, 5ms]
   ✓  HTTP 200
   ✓  Bloqueado
 
@@ -62,27 +62,27 @@ Foro Nexo S5 - Moderación y recuperación
   ✓  HTTP 404
 
 → Restaurar tema con PUT
-  PUT http://127.0.0.1:8083/api/moderaciones/2 [200 OK, 564B, 52ms]
+  PUT http://127.0.0.1:8083/api/moderaciones/2 [200 OK, 564B, 24ms]
   ✓  HTTP 200
 
 → Tema visible
-  GET http://127.0.0.1:8082/api/temas/101 [200 OK, 621B, 11ms]
+  GET http://127.0.0.1:8082/api/temas/101 [200 OK, 621B, 6ms]
   ✓  HTTP 200
 
 → Eliminar decisión
-  DELETE http://127.0.0.1:8083/api/moderaciones/2 [204 No Content, 371B, 39ms]
+  DELETE http://127.0.0.1:8083/api/moderaciones/2 [204 No Content, 371B, 18ms]
   ✓  HTTP 204
 
 → Limpiar tema y comentarios
-  DELETE http://127.0.0.1:8082/api/temas/101 [204 No Content, 371B, 16ms]
+  DELETE http://127.0.0.1:8082/api/temas/101 [204 No Content, 371B, 10ms]
   ✓  HTTP 204
 
 → Código de recuperación inválido
-  POST http://127.0.0.1:8081/api/auth/restablecer [400 Bad Request, 513B, 27ms]
+  POST http://127.0.0.1:8081/api/auth/restablecer [400 Bad Request, 513B, 23ms]
   ✓  HTTP 400
 
 → Recuperación sin revelar existencia
-  POST http://127.0.0.1:8081/api/auth/recuperar [200 OK, 496B, 23ms]
+  POST http://127.0.0.1:8081/api/auth/recuperar [200 OK, 496B, 12ms]
   ✓  HTTP 200
   ✓  Respuesta genérica
 
@@ -99,9 +99,9 @@ Foro Nexo S5 - Moderación y recuperación
 ├─────────────────────────┼───────────────────┼──────────────────┤
 │              assertions │                22 │                0 │
 ├─────────────────────────┴───────────────────┴──────────────────┤
-│ total run duration: 1537ms                                     │
+│ total run duration: 1241ms                                     │
 ├────────────────────────────────────────────────────────────────┤
 │ total data received: 2.58kB (approx)                           │
 ├────────────────────────────────────────────────────────────────┤
-│ average response time: 61ms [min: 6ms, max: 301ms, s.d.: 84ms] │
+│ average response time: 49ms [min: 5ms, max: 221ms, s.d.: 74ms] │
 └────────────────────────────────────────────────────────────────┘

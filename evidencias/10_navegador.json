@@ -17,6 +17,13 @@
     "Administración de categorías",
     "Eliminación de comentario y tema",
     "Recuperación con correo local, cambio e inicio con nueva contraseña",
+    "Tienda sin desborde y con imágenes a 375 px",
+    "Tienda sin desborde y con imágenes a 768 px",
+    "Tienda sin desborde y con imágenes a 1280 px",
+    "Búsqueda, dos unidades y pago simulado por 11.980 CLP",
+    "Historial tras recargar la página",
+    "Administrador crea, modifica y retira un producto",
+    "Preparación y entrega del pedido por el administrador",
     "Sin errores JavaScript no controlados"
   ],
   "errors": []

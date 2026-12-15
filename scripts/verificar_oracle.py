@@ -1,5 +1,6 @@
 """Comprueba Docker y Oracle a través de Nginx y SQL*Plus. Solo usa datos de laboratorio."""
 import json
+from flujo_tienda import probar_tienda
 import os
 from pathlib import Path
 import secrets
@@ -25,7 +26,7 @@ def comprobar(valido, descripcion):
 
 def compose(*args, entrada=None):
     proc = subprocess.run(["docker", "compose", *args], cwd=ROOT,
-                          text=True, input=entrada, capture_output=entrada is not None)
+                          text=True, encoding="utf-8", errors="replace", input=entrada, capture_output=entrada is not None)
     if proc.returncode:
         raise RuntimeError("Falló docker compose " + args[0] + ". Revisa docker compose ps y los logs.")
     return proc.stdout
@@ -78,10 +79,14 @@ def ejecutar():
     admin, miembro = login("admin"), login("miembro")
     usuario = int(api("GET", "usuarios/me", miembro)["id"])
     sql_uno(f"USUARIOS_APP.us_usuarios WHERE id={usuario}", "cuenta del miembro")
+    orden, producto = probar_tienda(api, admin, miembro)
+    sql_uno(f"FORO_APP.nx_pedidos WHERE id={orden} AND cliente={usuario} AND total=2500 AND estado='ENTREGADO'", "pedido simulado entregado")
+    sql_uno(f"FORO_APP.nx_detalles WHERE pedido_id={orden} AND producto_id={producto} AND cantidad=2", "detalle del pedido")
+    sql_uno(f"FORO_APP.nx_productos WHERE id={producto} AND stock=3 AND activo=0", "descuento de dos unidades y retiro del artículo")
     categorias = api("GET", "categorias", miembro)
     comprobar(len(categorias) >= 5, "Al menos cinco categorías")
     api("GET", "moderaciones", miembro, esperado=403)
-    nombre = "Verificacion S8 " + secrets.token_hex(6)
+    nombre = "Verificacion S9 " + secrets.token_hex(6)
     datos = {"titulo": nombre, "contenido": "Conversación de prueba para verificar la persistencia.",
              "categoriaId": categorias[0]["id"]}
     tema = int(api("POST", "temas", miembro, datos, 201)["id"])
@@ -90,11 +95,11 @@ def ejecutar():
         datos["titulo"] += " editado"
         api("PUT", f"temas/{tema}", miembro, datos)
         comentario = int(api("POST", f"temas/{tema}/comentarios", miembro,
-                             {"contenido":"Respuesta de prueba de S8."}, 201)["id"])
+                             {"contenido":"Respuesta de prueba de S9."}, 201)["id"])
         sql_uno(f"FORO_APP.fo_temas WHERE id={tema} AND titulo='{datos['titulo']}'", "edición del tema")
         sql_uno(f"FORO_APP.fo_comentarios WHERE id={comentario} AND tema_id={tema}", "comentario relacionado")
         decision = int(api("POST", "moderaciones", admin, {"tipo":"COMENTARIO","recursoId":comentario,
-                           "motivo":"Comprobación de moderación S8"}, 201)["id"])
+                           "motivo":"Comprobación de moderación S9"}, 201)["id"])
         api("GET", f"comentarios/{comentario}", miembro, esperado=404)
         sql_uno(f"MODERACION_APP.mo_decisiones WHERE id={decision} AND bloqueado=1", "decisión activa")
         sql_uno(f"FORO_APP.fo_comentarios WHERE id={comentario} AND bloqueado=1", "bloqueo en el foro")
@@ -113,6 +118,7 @@ def ejecutar():
             time.sleep(2)
         else:
             raise RuntimeError("Foro no quedó disponible tras reiniciarlo")
+        comprobar(any(p["id"] == orden for p in api("GET","pedidos",miembro)), "El pedido permanece tras reiniciar el servicio comercial")
         ver = api("GET", f"temas/{tema}", miembro)
         comprobar(ver["titulo"] == datos["titulo"], "La modificación permanece tras reiniciar foro")
     finally:

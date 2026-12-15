@@ -37,6 +37,8 @@ describe("Rutas y navegación", () => {
     });
   }
   for (const path of [
+    "/tienda",
+    "/gestion",
     "/perfil",
     "/admin",
     "/temas/7",
@@ -110,4 +112,33 @@ describe("Rutas y navegación", () => {
       expect(nav.includes("Administración")).toBe(rol === "ADMIN");
       expect(nav.includes("Salir")).toBe(rol !== "VISITA");
     });
+
+  for (const gestion of [false, true]) {
+    it(
+      "carga la página comercial con permisos de " +
+        (gestion ? "administración" : "cliente"),
+      async () => {
+        iniciar(gestion ? "ADMIN" : "MEMBER");
+        const vista = await RouterTestingHarness.create(
+          gestion ? "/gestion" : "/tienda",
+        );
+        const h = TestBed.inject(HttpTestingController);
+        const base = gestion ? "/api/gestion/" : "/api/";
+        h.expectOne(base + "productos").flush([]);
+        h.expectOne(base + "pedidos").flush([]);
+        vista.detectChanges();
+        expect(
+          vista.routeNativeElement?.querySelector("h1")?.textContent,
+        ).toContain(gestion ? "Productos y pedidos" : "Tienda del campus");
+      },
+    );
+  }
+  it("impide que un cliente entre al inventario por URL", async () => {
+    iniciar();
+    await RouterTestingHarness.create("/gestion");
+    expect(TestBed.inject(Router).url).toBe("/foro");
+    const h = TestBed.inject(HttpTestingController);
+    h.expectOne("/api/categorias").flush([]);
+    h.expectOne((req) => req.url === "/api/temas").flush(pagina([]));
+  });
 });

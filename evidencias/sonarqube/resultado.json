@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-12T20:30:32Z",
-  "proyecto": "foro-nexo-pablo-fuentes-s8",
+  "fecha": "2026-12-15T12:13:54Z",
+  "proyecto": "foro-nexo-pablo-fuentes-eft-s9",
   "servidor": "http://127.0.0.1:9000",
   "version": "24.12.0.100206",
   "task": {
-    "id": "fa7a38aa-b79d-4f58-871f-d5470894f480",
+    "id": "c2302c11-1565-4704-92a5-880e4bcb43c0",
     "type": "REPORT",
-    "componentId": "c800dab0-5478-4b4e-98b2-a9cc07fc23d2",
-    "componentKey": "foro-nexo-pablo-fuentes-s8",
-    "componentName": "Foro Nexo - Pablo Fuentes - S8",
+    "componentId": "d6ba3672-ffe2-4ac9-9bf6-8ae2f67415b5",
+    "componentKey": "foro-nexo-pablo-fuentes-eft-s9",
+    "componentName": "Foro Nexo - Pablo Fuentes - EFT S9",
     "componentQualifier": "TRK",
-    "analysisId": "f0856b01-ebd6-44b6-be6c-5801da83fbf1",
+    "analysisId": "4e671feb-e644-4191-afbf-824b311e466d",
     "status": "SUCCESS",
-    "submittedAt": "2026-12-12T17:30:20-0300",
+    "submittedAt": "2026-12-15T09:13:43-0300",
     "submitterLogin": "admin",
-    "startedAt": "2026-12-12T17:30:21-0300",
-    "executedAt": "2026-12-12T17:30:29-0300",
-    "executionTimeMs": 7600,
+    "startedAt": "2026-12-15T09:13:43-0300",
+    "executedAt": "2026-12-15T09:13:52-0300",
+    "executionTimeMs": 8499,
     "hasScannerContext": true,
     "warningCount": 0,
     "warnings": [],
@@ -24,8 +24,8 @@
   },
   "metrics": {
     "component": {
-      "key": "foro-nexo-pablo-fuentes-s8",
-      "name": "Foro Nexo - Pablo Fuentes - S8",
+      "key": "foro-nexo-pablo-fuentes-eft-s9",
+      "name": "Foro Nexo - Pablo Fuentes - EFT S9",
       "qualifier": "TRK",
       "measures": [
         {
@@ -50,7 +50,7 @@
         },
         {
           "metric": "lines_to_cover",
-          "value": "339"
+          "value": "432"
         },
         {
           "metric": "uncovered_conditions",
@@ -59,7 +59,7 @@
         },
         {
           "metric": "tests",
-          "value": "99"
+          "value": "118"
         },
         {
           "metric": "branch_coverage",
@@ -78,11 +78,11 @@
         },
         {
           "metric": "conditions_to_cover",
-          "value": "104"
+          "value": "133"
         },
         {
           "metric": "line_coverage",
-          "value": "99.7",
+          "value": "99.8",
           "bestValue": false
         },
         {
@@ -104,13 +104,6 @@
       "conditions": [
         {
           "status": "OK",
-          "metricKey": "new_coverage",
-          "comparator": "LT",
-          "errorThreshold": "80",
-          "actualValue": "100.0"
-        },
-        {
-          "status": "OK",
           "metricKey": "new_duplicated_lines_density",
           "comparator": "GT",
           "errorThreshold": "3",
@@ -127,7 +120,7 @@
       "ignoredConditions": false,
       "period": {
         "mode": "PREVIOUS_VERSION",
-        "date": "2026-12-12T17:27:44-0300"
+        "date": "2026-12-15T09:12:00-0300"
       },
       "caycStatus": "compliant"
     }

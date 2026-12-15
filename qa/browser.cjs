@@ -205,6 +205,7 @@ const path = require("path");
     check(
       "Recuperación con correo local, cambio e inicio con nueva contraseña",
     );
+    await require('./tienda.cjs')(page,check,login);
     if (errors.length) throw Error(errors.join("\n"));
     check("Sin errores JavaScript no controlados");
     fs.writeFileSync(
@@ -220,7 +221,7 @@ const path = require("path");
       ),
     );
   } catch (e) {
-    throw e;
+    await page.screenshot({path:"evidencias/fallo-local.png"}); throw e;
   } finally {
     await browser.close();
   }

@@ -1,4 +1,4 @@
-name: foro-nexo-demo
+name: nexo-eft-s9-demo
 services:
   mailpit:
     image: axllent/mailpit:v1.20

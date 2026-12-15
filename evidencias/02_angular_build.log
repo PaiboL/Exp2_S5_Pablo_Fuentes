@@ -1,29 +1,30 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> foro-nexo@1.1.0 build
+> foro-nexo@1.2.0 build
 > ng build
 
 ❯ Building...
 ✔ Building...
 Initial chunk files   | Names         |  Raw size | Estimated transfer size
-chunk-CNFIAJMT.js     | -             | 259.06 kB |                71.33 kB
-styles-ECVOJ37R.css   | styles        | 239.57 kB |                24.35 kB
+chunk-JWVWSEFV.js     | -             | 259.42 kB |                71.39 kB
+styles-2DPKC7L2.css   | styles        | 239.71 kB |                24.56 kB
 polyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB
-main-YWC7O6EU.js      | main          |   2.90 kB |                 1.12 kB
+main-F7GKVFQS.js      | main          |   3.29 kB |                 1.19 kB
 
-                      | Initial total | 536.12 kB |               108.14 kB
+                      | Initial total | 537.00 kB |               108.47 kB
 
 Lazy chunk files      | Names         |  Raw size | Estimated transfer size
-chunk-2ZVADD5N.js     | -             |  46.31 kB |                 9.35 kB
-chunk-PI662TWX.js     | admin-page    |  10.29 kB |                 3.01 kB
-chunk-LYMWVCU6.js     | auth-page     |   6.98 kB |                 2.48 kB
-chunk-JVQGCNCX.js     | topic-page    |   6.16 kB |                 2.16 kB
-chunk-ZTYD7S7O.js     | forum-page    |   5.58 kB |                 2.22 kB
-chunk-N3WGELFH.js     | editor-page   |   3.76 kB |                 1.63 kB
-chunk-5ZXM5M2C.js     | profile-page  |   2.52 kB |                 1.12 kB
-chunk-6OBLPNXX.js     | -             |   1.68 kB |               545 bytes
+chunk-LVUP34JG.js     | -             |  48.14 kB |                 9.53 kB
+chunk-SP5H76U3.js     | tienda-page   |  14.95 kB |                 4.72 kB
+chunk-SPDDBKZU.js     | admin-page    |  10.29 kB |                 3.02 kB
+chunk-ALUMWDUC.js     | auth-page     |   6.98 kB |                 2.49 kB
+chunk-2BDUA4TV.js     | topic-page    |   6.16 kB |                 2.16 kB
+chunk-AEF66JRJ.js     | forum-page    |   5.58 kB |                 2.22 kB
+chunk-QTXYMDHT.js     | editor-page   |   3.76 kB |                 1.63 kB
+chunk-IVWO4ZKI.js     | profile-page  |   2.52 kB |                 1.12 kB
+chunk-KXWCJIOB.js     | -             |   1.68 kB |               545 bytes
 
-Application bundle generation complete. [1.978 seconds] - 2026-12-12T20:29:44.670Z
+Application bundle generation complete. [1.836 seconds] - 2026-12-15T12:14:39.453Z
 
-Output location: /workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend/dist/foro
+Output location: /workspace/scratch/466cd3ba77a9/EFT_S9_Pablo_Fuentes/frontend/dist/foro
 

@@ -1,15 +1,41 @@
 {
-  "validacion": "docker compose config --quiet",
-  "version": "2.39.4",
-  "servicios": [
-    "oracle",
-    "usuarios",
-    "foro",
-    "moderacion",
-    "frontend",
-    "mailpit"
-  ],
-  "dockerfiles_comprobados": 4,
-  "perfil": "oracle",
-  "alcance": "Configuración y rutas de construcción. Sin ejecución de imágenes ni conexión Oracle."
+  "version": "Docker Compose version v2.39.4",
+  "alcance": "Validación del modelo Compose y rutas de compilación. No acredita ejecución de imágenes ni conexión al motor Oracle.",
+  "compose.yaml": {
+    "comando": "docker compose -f compose.yaml config --quiet",
+    "salida": 0,
+    "servicios": [
+      "foro",
+      "frontend",
+      "mailpit",
+      "moderacion",
+      "oracle",
+      "usuarios"
+    ],
+    "dockerfiles": [
+      "foro",
+      "frontend",
+      "moderacion",
+      "usuarios"
+    ],
+    "perfil": "oracle"
+  },
+  "compose.demo.yaml": {
+    "comando": "docker compose -f compose.demo.yaml config --quiet",
+    "salida": 0,
+    "servicios": [
+      "foro",
+      "frontend",
+      "mailpit",
+      "moderacion",
+      "usuarios"
+    ],
+    "dockerfiles": [
+      "foro",
+      "frontend",
+      "moderacion",
+      "usuarios"
+    ],
+    "perfil": "demo"
+  }
 }

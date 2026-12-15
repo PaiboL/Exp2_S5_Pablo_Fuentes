@@ -1,0 +1,206 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> foro-nexo@1.1.0 verify:sonar
+> node scripts/verificar-sonar.cjs -Dsonar.scanner.skipJreProvisioning=true -Dsonar.nodejs.executable=/workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> foro-nexo@1.1.0 test:coverage
+> ng test --watch=false --browsers=ChromeHeadless --code-coverage
+
+❯ Building...
+✔ Building...
+Initial chunk files     | Names                |  Raw size
+chunk-EBLMNVQG.js       | -                    |   1.39 MB | 
+chunk-7REYBK6T.js       | -                    |   1.13 MB | 
+polyfills.js            | polyfills            |   1.04 MB | 
+chunk-TRWEV3Z4.js       | -                    | 408.46 kB | 
+styles.css              | styles               | 288.10 kB | 
+chunk-NYGYSPOX.js       | -                    | 242.85 kB | 
+jasmine-cleanup-1.js    | jasmine-cleanup-1    |  67.20 kB | 
+chunk-DRWCLXNH.js       | -                    |  60.01 kB | 
+chunk-JSSJY3PP.js       | -                    |  57.90 kB | 
+chunk-4BNYLTXJ.js       | -                    |  51.38 kB | 
+spec-app-rutas.spec.js  | spec-app-rutas.spec  |  48.14 kB | 
+chunk-TAMPNUXA.js       | -                    |  38.73 kB | 
+chunk-4PFJM6MH.js       | -                    |  38.40 kB | 
+chunk-4GS4YC2T.js       | -                    |  26.32 kB | 
+chunk-UB24POUC.js       | -                    |  24.12 kB | 
+chunk-AR745AJJ.js       | -                    |  23.00 kB | 
+chunk-4FJED7UP.js       | -                    |  20.46 kB | 
+chunk-ITRMDVAN.js       | -                    |  12.24 kB | 
+spec-app-foro.spec.js   | spec-app-foro.spec   |   7.95 kB | 
+spec-app-tema.spec.js   | spec-app-tema.spec   |   6.99 kB | 
+spec-app-admin.spec.js  | spec-app-admin.spec  |   6.96 kB | 
+spec-app-cuenta.spec.js | spec-app-cuenta.spec |   6.64 kB | 
+test_main.js            | test_main            |   4.35 kB | 
+spec-app-core.spec.js   | spec-app-core.spec   |   3.66 kB | 
+spec-app-sesion.spec.js | spec-app-sesion.spec |   3.56 kB | 
+chunk-T7RW6ILP.js       | -                    |   3.14 kB | 
+chunk-3FMBEB3S.js       | -                    |   2.13 kB | 
+jasmine-cleanup-0.js    | jasmine-cleanup-0    | 519 bytes | 
+
+                        | Initial total        |   5.03 MB
+
+Lazy chunk files        | Names                |  Raw size
+chunk-AV55FBRV.js       | forum-page           | 336 bytes | 
+chunk-BROGXT2K.js       | editor-page          | 310 bytes | 
+chunk-4PQEGAMF.js       | admin-page           | 306 bytes | 
+chunk-PVAJ7SZA.js       | topic-page           | 306 bytes | 
+chunk-GTGI3QTN.js       | profile-page         | 284 bytes | 
+chunk-MSA3VMAX.js       | auth-page            | 272 bytes | 
+
+Application bundle generation complete. [1.823 seconds] - 2026-12-12T20:30:09.015Z
+
+12 12 2026 17:30:09.177:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+12 12 2026 17:30:09.178:INFO [launcher]: Launching browsers ChromeHeadless with concurrency unlimited
+12 12 2026 17:30:09.181:INFO [launcher]: Starting browser ChromeHeadless
+12 12 2026 17:30:09.271:INFO [Chrome Headless 138.0.7204.0 (Linux 0.0.0)]: Connected on socket 73UOH4wpACW6cEicAAAA with id 42964558
+12 12 2026 17:30:09.853:WARN [web-server]: 404: /logo.svg
+12 12 2026 17:30:09.874:WARN [web-server]: 404: /logo.svg
+12 12 2026 17:30:09.885:WARN [web-server]: 404: /logo.svg
+Chrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 99 of 99 SUCCESS (0 secs / 0.317 secs)
+Chrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 99 of 99 SUCCESS (0.344 secs / 0.317 secs)
+TOTAL: 99 SUCCESS
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 363/363 )
+Branches     : 100% ( 104/104 )
+Functions    : 100% ( 123/123 )
+Lines        : 100% ( 330/330 )
+================================================================================
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> foro-nexo@1.1.0 sonar
+> sonar-scanner-npm -Dsonar.scanner.skipJreProvisioning=true -Dsonar.nodejs.executable=/workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node
+
+[INFO]  Bootstrapper: Retrieving info from "package.json" file
+[INFO]  Bootstrapper: Platform: linux x64
+[INFO]  Bootstrapper: Server URL: http://127.0.0.1:9000
+[INFO]  Bootstrapper: Using SonarScanner for NPM (@sonar/scan)
+[INFO]  Bootstrapper: Version: 5.1.0
+[INFO]  Bootstrapper: SonarQube server version: 24.12.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Trying to find java
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 21.0.13.1 Debian (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=60ms
+[INFO]  ScannerEngine: Server id: 147B411E-AaJCH7vZkYksuknmHYNq
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=25ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=18ms
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=5ms
+[INFO]  ScannerEngine: Project key: foro-nexo-pablo-fuentes-s8
+[INFO]  ScannerEngine: Base dir: /workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend
+[INFO]  ScannerEngine: Working dir: /workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend/.scannerwork
+[INFO]  ScannerEngine: Load project settings for component key: 'foro-nexo-pablo-fuentes-s8'
+[INFO]  ScannerEngine: Load project settings for component key: 'foro-nexo-pablo-fuentes-s8' (done) | time=30ms
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=94ms
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=3782ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache | time=21ms
+[INFO]  ScannerEngine: Preprocessing files...
+[INFO]  ScannerEngine: 3 languages detected in 26 preprocessed files
+[INFO]  ScannerEngine: 26 files ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: 0 files ignored because of scm ignore settings
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=2ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=25ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: **/*.spec.ts, **/*.spec.ts
+[INFO]  ScannerEngine:   Included tests: **/*.spec.ts
+[INFO]  ScannerEngine: 26 files indexed
+[INFO]  ScannerEngine: Quality profile for css: Sonar way
+[INFO]  ScannerEngine: Quality profile for ts: Sonar way
+[INFO]  ScannerEngine: Quality profile for web: Sonar way
+[INFO]  ScannerEngine: ------------- Run sensors on module Foro Nexo - Pablo Fuentes - S8
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=32ms
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco]
+[INFO]  ScannerEngine: 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO]  ScannerEngine: No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco] (done) | time=1ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=12ms
+[INFO]  ScannerEngine: Sensor HTML [web]
+[INFO]  ScannerEngine: Sensor HTML [web] (done) | time=84ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript analysis [javascript]
+[INFO]  ScannerEngine: 'sonar.nodejs.executable' is set. Skipping embedded Node.js runtime deployment.
+[INFO]  ScannerEngine: Using Node.js executable /workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node from property sonar.nodejs.executable.
+[INFO]  ScannerEngine: Memory configuration: OS (9967 MB), Node.js (2096 MB).
+[WARN]  ScannerEngine: Access to the multi-values/property set property 'sonar.javascript.file.suffixes' should be made using 'getStringArray' method. The SonarQube plugin using this property should be updated.
+[WARN]  ScannerEngine: Access to the multi-values/property set property 'sonar.typescript.file.suffixes' should be made using 'getStringArray' method. The SonarQube plugin using this property should be updated.
+[INFO]  ScannerEngine: Found 1 tsconfig.json file(s): [/workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend/tsconfig.json]
+[INFO]  ScannerEngine: Creating TypeScript program
+[INFO]  ScannerEngine: TypeScript configuration file /workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend/tsconfig.json
+[INFO]  ScannerEngine: 20 source files to be analyzed
+[INFO]  ScannerEngine: Starting analysis with current program
+[INFO]  ScannerEngine: Analyzed 20 file(s) with current program
+[INFO]  ScannerEngine: 20/20 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 20
+[INFO]  ScannerEngine: Miss the cache for 20 out of 20: ANALYSIS_MODE_INELIGIBLE [20/20]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript analysis [javascript] (done) | time=4019ms
+[INFO]  ScannerEngine: Sensor JavaScript inside HTML analysis [javascript]
+[INFO]  ScannerEngine: 5 source files to be analyzed
+[INFO]  ScannerEngine: 5/5 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 5
+[INFO]  ScannerEngine: Miss the cache for 5 out of 5: ANALYSIS_MODE_INELIGIBLE [5/5]
+[INFO]  ScannerEngine: Sensor JavaScript inside HTML analysis [javascript] (done) | time=33ms
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript]
+[INFO]  ScannerEngine: 6 source files to be analyzed
+[INFO]  ScannerEngine: 6/6 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 0
+[INFO]  ScannerEngine: Miss the cache for 0 out of 0
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript] (done) | time=78ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript]
+[INFO]  ScannerEngine: Analysing [/workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend/coverage/foro/lcov.info]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=7ms
+[INFO]  ScannerEngine: Sensor CSS Metrics [javascript]
+[INFO]  ScannerEngine: Sensor CSS Metrics [javascript] (done) | time=15ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=42ms
+[INFO]  ScannerEngine: Sensor Generic Test Executions Report
+[INFO]  ScannerEngine: Parsing /workspace/scratch/466cd3ba77a9/Exp3_S8_Pablo_Fuentes/frontend/reports/sonar-test-execution.xml
+[INFO]  ScannerEngine: Imported test execution data for 7 files
+[INFO]  ScannerEngine: Sensor Generic Test Executions Report (done) | time=10ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 9
+[INFO]  ScannerEngine: Using 9 threads for analysis.
+[INFO]  ScannerEngine: Using git CLI to retrieve untracked files
+[INFO]  ScannerEngine: Analyzing language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO]  ScannerEngine: 26 source files to be analyzed
+[INFO]  ScannerEngine: 26/26 source files have been analyzed
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=220ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=1ms
+[INFO]  ScannerEngine: SCM Publisher SCM provider for this project is: git
+[INFO]  ScannerEngine: SCM Publisher 2 source files to be analyzed
+[INFO]  ScannerEngine: SCM Publisher 2/2 source files have been analyzed (done) | time=151ms
+[INFO]  ScannerEngine: CPD Executor 1 file had no CPD blocks
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 17 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=10ms
+[INFO]  ScannerEngine: SCM revision ID '3d786354f9bd54e729ab1a429250202513a046ec'
+[INFO]  ScannerEngine: Analysis report generated in 53ms, dir size=430.3 kB
+[INFO]  ScannerEngine: Analysis report compressed in 18ms, zip size=145.0 kB
+[INFO]  ScannerEngine: Analysis report uploaded in 49ms
+[INFO]  ScannerEngine: ANALYSIS SUCCESSFUL, you can find the results at: http://127.0.0.1:9000/dashboard?id=foro-nexo-pablo-fuentes-s8
+[INFO]  ScannerEngine: Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO]  ScannerEngine: More about the report processing at http://127.0.0.1:9000/api/ce/task?id=fa7a38aa-b79d-4f58-871f-d5470894f480
+[INFO]  ScannerEngine: Analysis total time: 9.670 s
+[INFO]  ScannerEngine: SonarScanner Engine completed successfully
+Cobertura global SonarQube: 99.8 %. Pruebas importadas: 99
+Quality Gate: OK (se conserva el resultado íntegro).

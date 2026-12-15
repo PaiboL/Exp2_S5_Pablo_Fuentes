@@ -1,0 +1,234 @@
+@let t = tienda;
+<header class="shop-head">
+  <div>
+    <span class="eyebrow">NEXO / CAMPUS</span>
+    <h1>{{admin?'Productos y pedidos':'Tienda del campus'}}</h1>
+    <p>
+      {{admin?'Gestiona el catálogo y prepara los retiros.':'Materiales para tus
+      clases y proyectos. Retiro en el campus.'}}
+    </p>
+  </div>
+  <button
+    class="btn btn-outline-dark"
+    [disabled]="t.ocupado()"
+    (click)="editar(null);t.actualizar()"
+  >
+    Actualizar {{admin?'datos':'y vaciar carrito'}}
+  </button>
+</header>
+@if(t.error()){
+<p class="alert alert-danger" role="alert">{{t.error()}}</p>
+} @if(t.aviso()){<output class="alert alert-success d-block"
+  >{{t.aviso()}}</output
+>} @if(t.ocupado()){<output>Procesando…</output>} @if(t.recibo(); as r){
+<section class="panel text-center" aria-live="polite">
+  <span class="eyebrow">PEDIDO #{{r.id}}</span>
+  <h2>Pago simulado exitoso</h2>
+  <p>Total {{pesos(r.total)}} CLP. No se efectuó ningún cobro real.</p>
+  <button class="btn btn-primary" (click)="t.recibo.set(null)">
+    Volver al catálogo
+  </button>
+</section>
+} @else {
+<div class="row g-4">
+  <div class="col-12 col-lg-8">
+    <label for="busqueda">Buscar productos</label>
+    <input
+      class="form-control mb-3"
+      id="busqueda"
+      type="search"
+      placeholder="Buscar por nombre"
+      [value]="t.filtro()"
+      (input)="t.filtro.set($any($event.target).value)"
+    />
+    <div class="row g-3">
+      @for (p of t.visibles(); track p.id){
+      <article class="col-12 col-sm-6 col-xl-4">
+        <div class="product">
+          <img
+            [src]="'/tienda/'+p.imagen+'.svg'"
+            alt=""
+            width="240"
+            height="152"
+          />
+          <div class="copy">
+            <h2>{{p.nombre}}</h2>
+            <p>{{p.descripcion}}</p>
+            <div class="price">
+              <strong>{{pesos(p.precio)}}</strong
+              ><span
+                >{{!p.activo?'Retirado':p.stock? p.stock+'
+                disponibles':'Agotado'}}</span
+              >
+            </div>
+            @if(admin){
+            <div class="d-flex gap-2 flex-wrap">
+              <button
+                class="btn btn-sm btn-outline-dark"
+                [disabled]="t.ocupado()"
+                (click)="editar(p)"
+              >
+                {{p.activo?'Editar':'Reactivar'}}
+              </button>
+              @if(p.activo){<button
+                class="btn btn-sm btn-outline-danger"
+                [disabled]="t.ocupado()"
+                (click)="retirar(p)"
+              >
+                Retirar</button
+              >}
+            </div>
+            } @else{<button
+              class="btn btn-primary"
+              [disabled]="t.ocupado() || (t.cantidades()[p.id]||0)>=p.stock || (t.cantidades()[p.id]||0)>=99"
+              (click)="t.ajustar(p,1)"
+            >
+              Agregar al carrito</button
+            >}
+          </div>
+        </div>
+      </article>
+      } @empty { @if(!t.ocupado()){
+      <p>Sin productos para esta búsqueda.</p>
+      } }
+    </div>
+  </div>
+  <aside class="col-12 col-lg-4">
+    <div class="panel summary">
+      @if(admin){
+      <h2>{{edicion?'Editar producto':'Nuevo producto'}}</h2>
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <fieldset [disabled]="t.ocupado()">
+          <label for="nombreProd">Nombre</label
+          ><input
+            id="nombreProd"
+            class="form-control"
+            formControlName="nombre"
+            maxlength="80"
+            required
+          />
+          <label for="descProd">Descripción</label
+          ><textarea
+            id="descProd"
+            class="form-control"
+            formControlName="descripcion"
+            maxlength="250"
+            required
+          ></textarea>
+          <label for="imagenProd">Ilustración</label
+          ><select id="imagenProd" formControlName="imagen" class="form-select">
+            @for(imagen of imagenes; track imagen){
+            <option [value]="imagen">{{imagen}}</option>
+            }
+          </select>
+          <label for="precioProd">Precio en CLP</label
+          ><input
+            id="precioProd"
+            class="form-control"
+            type="number"
+            min="1"
+            max="99999999"
+            formControlName="precio"
+            required
+          />
+          <label for="stockProd">Existencias</label
+          ><input
+            id="stockProd"
+            class="form-control"
+            type="number"
+            min="0"
+            max="99999"
+            formControlName="stock"
+            required
+          />
+          @if(form.invalid && form.touched){
+          <p role="alert">
+            Completa todos los campos. Usa enteros para el precio (1 a
+            99.999.999) y las existencias (0 a 99.999).
+          </p>
+          }
+          <button class="btn btn-primary mt-3">Guardar producto</button>
+          @if(edicion){<button
+            class="btn btn-link mt-3"
+            type="button"
+            (click)="editar(null)"
+          >
+            Cancelar</button
+          >}
+        </fieldset>
+      </form>
+      } @else{
+      <h2>Tu carrito</h2>
+      @for(l of t.lineas(); track l.id){
+      <div class="entry">
+        <div>{{l.nombre}}</div>
+        <div class="price">
+          <div>
+            <button
+              class="step"
+              [attr.aria-label]="'Quitar una unidad de '+l.nombre"
+              [disabled]="t.ocupado()"
+              (click)="t.ajustar(l,-1)"
+            >
+              −
+            </button>
+            {{l.cantidad}}
+            <button
+              class="step"
+              [attr.aria-label]="'Agregar una unidad de '+l.nombre"
+              [disabled]="t.ocupado() || l.cantidad>=l.stock || l.cantidad>=99"
+              (click)="t.ajustar(l,1)"
+            >
+              +
+            </button>
+          </div>
+          {{pesos(l.precio*l.cantidad)}}
+        </div>
+      </div>
+      } @empty {
+      <p>Agrega un producto para comenzar.</p>
+      }
+      <div class="price">
+        <span>Total CLP</span
+        ><strong aria-live="polite">{{pesos(t.total())}}</strong>
+      </div>
+      <button
+        class="btn btn-primary w-100"
+        [disabled]="!t.total()||t.ocupado()"
+        (click)="t.pagar()"
+      >
+        Simular pago
+      </button>
+      <small>Ejercicio académico. Sin cargos ni datos bancarios.</small>
+      }
+    </div>
+  </aside>
+</div>
+}
+<section class="panel mt-4">
+  <h2>{{admin?'Pedidos de la comunidad':'Mis pedidos'}}</h2>
+  @for(p of t.pedidos(); track p.id){
+  <article class="order">
+    <div>
+      <h3>Pedido #{{p.id}} · {{pesos(p.total)}}</h3>
+      <small
+        >{{p.fecha|date:'dd/MM/yyyy HH:mm'}} @if(admin){ · Cliente
+        #{{p.cliente}}}</small
+      >
+      @for(d of p.detalles;track d.productoId){
+      <div>{{d.cantidad}} × {{d.nombre}} · {{pesos(d.precio)}} c/u</div>
+      }
+    </div>
+    <span>{{estado(p.estado)}}</span>
+    @if(admin && p.estado!=='ENTREGADO'){<button
+      [disabled]="t.ocupado()"
+      class="btn btn-outline-dark"
+      (click)="t.avanzar(p)"
+    >
+      {{p.estado==='LISTO'?'Confirmar entrega':'Marcar listo'}}</button
+    >}
+  </article>
+  } @empty{
+  <p>Aún no hay pedidos.</p>
+  }
+</section>

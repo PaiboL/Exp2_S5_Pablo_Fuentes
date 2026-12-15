@@ -2,17 +2,17 @@
   "paging": {
     "pageIndex": 1,
     "pageSize": 100,
-    "total": 19
+    "total": 23
   },
   "baseComponent": {
-    "key": "foro-nexo-pablo-fuentes-s8",
-    "name": "Foro Nexo - Pablo Fuentes - S8",
+    "key": "foro-nexo-pablo-fuentes-eft-s9",
+    "name": "Foro Nexo - Pablo Fuentes - EFT S9",
     "qualifier": "TRK",
     "measures": []
   },
   "components": [
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/admin.page.html",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/admin.page.html",
       "name": "admin.page.html",
       "qualifier": "FIL",
       "path": "src/app/admin.page.html",
@@ -20,7 +20,7 @@
       "measures": []
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/admin.page.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/admin.page.ts",
       "name": "admin.page.ts",
       "qualifier": "FIL",
       "path": "src/app/admin.page.ts",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/app.component.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/app.component.ts",
       "name": "app.component.ts",
       "qualifier": "FIL",
       "path": "src/app/app.component.ts",
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/app.routes.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/app.routes.ts",
       "name": "app.routes.ts",
       "qualifier": "FIL",
       "path": "src/app/app.routes.ts",
@@ -94,7 +94,7 @@
         },
         {
           "metric": "lines_to_cover",
-          "value": "10"
+          "value": "12"
         },
         {
           "metric": "uncovered_lines",
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/auth.page.html",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/auth.page.html",
       "name": "auth.page.html",
       "qualifier": "FIL",
       "path": "src/app/auth.page.html",
@@ -112,7 +112,7 @@
       "measures": []
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/auth.page.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/auth.page.ts",
       "name": "auth.page.ts",
       "qualifier": "FIL",
       "path": "src/app/auth.page.ts",
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/core.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/core.ts",
       "name": "core.ts",
       "qualifier": "FIL",
       "path": "src/app/core.ts",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/editor.page.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/editor.page.ts",
       "name": "editor.page.ts",
       "qualifier": "FIL",
       "path": "src/app/editor.page.ts",
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/foro-api.service.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/foro-api.service.ts",
       "name": "foro-api.service.ts",
       "qualifier": "FIL",
       "path": "src/app/foro-api.service.ts",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/foro.facade.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/foro.facade.ts",
       "name": "foro.facade.ts",
       "qualifier": "FIL",
       "path": "src/app/foro.facade.ts",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/forum.page.html",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/forum.page.html",
       "name": "forum.page.html",
       "qualifier": "FIL",
       "path": "src/app/forum.page.html",
@@ -260,7 +260,7 @@
       "measures": []
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/forum.page.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/forum.page.ts",
       "name": "forum.page.ts",
       "qualifier": "FIL",
       "path": "src/app/forum.page.ts",
@@ -288,7 +288,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/index.html",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/index.html",
       "name": "index.html",
       "qualifier": "FIL",
       "path": "src/index.html",
@@ -296,7 +296,7 @@
       "measures": []
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/main.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/main.ts",
       "name": "main.ts",
       "qualifier": "FIL",
       "path": "src/main.ts",
@@ -324,7 +324,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/models.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/models.ts",
       "name": "models.ts",
       "qualifier": "FIL",
       "path": "src/app/models.ts",
@@ -332,7 +332,7 @@
       "measures": []
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/profile.page.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/profile.page.ts",
       "name": "profile.page.ts",
       "qualifier": "FIL",
       "path": "src/app/profile.page.ts",
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/styles.css",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/styles.css",
       "name": "styles.css",
       "qualifier": "FIL",
       "path": "src/styles.css",
@@ -368,7 +368,79 @@
       "measures": []
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/topic.page.html",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/tienda.facade.ts",
+      "name": "tienda.facade.ts",
+      "qualifier": "FIL",
+      "path": "src/app/tienda.facade.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "68"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/tienda.page.css",
+      "name": "tienda.page.css",
+      "qualifier": "FIL",
+      "path": "src/app/tienda.page.css",
+      "language": "css",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/tienda.page.html",
+      "name": "tienda.page.html",
+      "qualifier": "FIL",
+      "path": "src/app/tienda.page.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/tienda.page.ts",
+      "name": "tienda.page.ts",
+      "qualifier": "FIL",
+      "path": "src/app/tienda.page.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "23"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/topic.page.html",
       "name": "topic.page.html",
       "qualifier": "FIL",
       "path": "src/app/topic.page.html",
@@ -376,7 +448,7 @@
       "measures": []
     },
     {
-      "key": "foro-nexo-pablo-fuentes-s8:src/app/topic.page.ts",
+      "key": "foro-nexo-pablo-fuentes-eft-s9:src/app/topic.page.ts",
       "name": "topic.page.ts",
       "qualifier": "FIL",
       "path": "src/app/topic.page.ts",
