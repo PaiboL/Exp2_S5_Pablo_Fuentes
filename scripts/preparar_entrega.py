@@ -19,7 +19,7 @@ def archivos():
     for ruta in rutas:
         path = ROOT / ruta
         if (not path.resolve().is_relative_to(ROOT) or path.is_symlink() or not path.is_file()
-                or path.name.startswith(".env") or ".git" in path.parts):
+                or (path.name.startswith(".env") and path.name != ".env.example") or ".git" in path.parts):
             raise RuntimeError("Revisa la ruta de entrega " + ruta)
         yield path
 
