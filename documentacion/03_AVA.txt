@@ -1,0 +1,12 @@
+Estimado profesor Francesco,
+
+Adjunto la Evaluación Final Transversal de Desarrollo Full Stack III, Forma B. Foro Nexo integra la tienda de seis productos, el pago simulado, la gestión de pedidos y la administración del foro. El ZIP contiene el código fuente, el arquetipo, los scripts de Oracle y la documentación. Las 118 pruebas de Angular y las 55 de Java se aprobaron. SonarQube registró un 99,8 % de cobertura global del frontend.
+
+Repositorio Git de la entrega
+https://github.com/PaiboL/Exp2_S5_Pablo_Fuentes/tree/entrega-dsy2205-eft-s9
+
+Video de Kaltura
+[Reemplazar por el enlace de la grabación antes de enviar]
+
+Saludos,
+Pablo Fuentes
